@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nature Buddy | Natural Nourishment Cream</title>
+  <style>
+    :root {
+      --primary: #1b4332;
+      --primary-light: #2d6a4f;
+      --accent: #d4a373;
+      --accent-dark: #b07d4f;
+      --bg: #f6f8f5;
+      --card: #ffffff;
+      --text: #1f2923;
+      --muted: #5c6b62;
+      --border: #dfe7e1;
+      --success: #15803d;
+      --danger: #dc2626;
+      --upi-bg: #eef7f1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Welcome Screen */
+    #welcome-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(145deg, #1b4332 0%, #2d6a4f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    #welcome-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-card {
+      background: #fdfcf8;
+      border-radius: 24px;
+      padding: 36px 28px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .brand-logo-box {
+      width: 68px;
+      height: 68px;
+      background: var(--primary);
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(27, 67, 50, 0.25);
+    }
+
+    .welcome-card h1 {
+      font-size: 26px;
+      color: var(--primary);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .welcome-tagline {
+      color: var(--accent-dark);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+
+    .welcome-sub {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .team-credit {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Main Header & Clean Navigation Bar */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 10px 14px;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+    }
+
+    .header-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .header-title {
+      font-weight: 800;
+      font-size: 16.5px;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .header-subtitle {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn.active-nav {
+      background: #e6f4ea;
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(27, 67, 50, 0.12);
+    }
+
+    .nav-btn.cart-btn {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .nav-btn.cart-btn.active-nav {
+      background: var(--primary-light);
+      box-shadow: 0 0 0 2.5px #95d5b2;
+    }
+
+    .cart-badge {
+      background: #f59e0b;
+      color: #111;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 16px 80px;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(27, 67, 50, 0.14);
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fef3c7;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .hero-banner h2 {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .hero-banner p {
+      font-size: 13.5px;
+      color: #e2ece6;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .hero-badges span {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Search & Filter */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px;
+      border-radius: 16px;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .controls-row.search-spotlight {
+      background: #e6f4ea;
+      box-shadow: 0 0 0 2.5px var(--primary);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 36px 11px 38px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-box .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--bg);
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      display: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .filter-pill {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Product Grid */
+    .section-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+      position: relative;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .jar-illustration {
+      height: 120px;
+      background: linear-gradient(180deg, #edf5ef 0%, #dcebe0 100%);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      border: 1px dashed #b7d3bf;
+    }
+
+    .jar-cap {
+      width: 64px;
+      height: 14px;
+      background: #b07d4f;
+      border-radius: 6px 6px 2px 2px;
+    }
+
+    .jar-body {
+      width: 72px;
+      height: 54px;
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 6px 6px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(27, 67, 50, 0.12);
+    }
+
+    .jar-body strong {
+      font-size: 10px;
+      color: var(--primary);
+      letter-spacing: 0.3px;
+    }
+
+    .jar-body span {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .product-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .product-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .price-now {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .price-mrp {
+      font-size: 13.5px;
+      color: #9ca3af;
+      text-decoration: line-through;
+    }
+
+    .price-off {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--success);
+      background: #dcfce7;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-add {
+      flex: 1;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-buy {
+      background: #eef7f1;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Ingredients Section */
+    .ingredients-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .ing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .ing-item {
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .ing-item strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .ing-item span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Modals / Drawers */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 19, 0.6);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 500;
+      padding: 0;
+    }
+
+    @media (min-width: 640px) {
+      .modal-overlay {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 22px 22px 0 0;
+      padding: 20px 18px 28px;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
+      animation: slideInSheet 0.22s ease-out;
+    }
+
+    @keyframes slideInSheet {
+      from {
+        transform: translateX(-24px);
+        opacity: 0.7;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .modal-sheet {
+        border-radius: 22px;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: -20px;
+      background: #fff;
+      z-index: 5;
+      padding-top: 4px;
+    }
+
+    .modal-header h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .close-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* How To Use Steps */
+    .htu-step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .htu-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .htu-step strong {
+      display: block;
+      font-size: 14px;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .htu-step p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .htu-tip {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12.5px;
+      color: #854d0e;
+      margin-top: 12px;
+      margin-bottom: 14px;
+    }
+
+    /* Cart Item Row */
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .cart-item-info strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .cart-item-info span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Checkout Form */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    /* Payment Method Selector */
+    .pay-methods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pay-option {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      cursor: pointer;
+      text-align: center;
+      background: #fff;
+      transition: all 0.15s;
+    }
+
+    .pay-option.selected {
+      border-color: var(--primary);
+      background: var(--upi-bg);
+    }
+
+    .pay-option strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--primary);
+    }
+
+    .pay-option span {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* UPI Payment Box */
+    .upi-box {
+      background: var(--upi-bg);
+      border: 1.5px solid #95d5b2;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .upi-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .upi-tab {
+      flex: 1;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid #b7d3bf;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .upi-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .qr-wrapper {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .qr-wrapper img {
+      width: 185px;
+      height: 185px;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto 8px;
+      border: 4px solid #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .upi-id-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px dashed var(--primary);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .copy-mini-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-upi-app {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: #5f259f;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(95, 37, 159, 0.25);
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      width: 100%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.25);
+    }
+
+    .bill-summary {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+    }
+
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .bill-row.total {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 6px;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--primary);
+    }
+
+    /* Order Confirmation Box */
+    .success-box {
+      text-align: center;
+      padding: 10px 4px;
+    }
+
+    .success-icon {
+      width: 60px;
+      height: 60px;
+      background: #dcfce7;
+      color: var(--success);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .receipt-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: left;
+      font-size: 13px;
+      margin: 14px 0;
+    }
+
+    /* Admin Dashboard */
+    .admin-sheet {
+      max-width: 760px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 540px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .kpi-card span {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+      display: block;
+    }
+
+    .kpi-card strong {
+      font-size: 19px;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .chart-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .bar-row {
+      margin-bottom: 10px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #e5ece7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .orders-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .badge-upi {
+      background: #dcfce7;
+      color: #166534;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .badge-cod {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 2000;
+      transition: transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px 36px;
+      color: var(--muted);
+      font-size: 12.5px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Welcome Overlay -->
+  <div id="welcome-screen">
+    <div class="welcome-card">
+      <div class="brand-logo-box">🌿</div>
+      <h1>Namaste &amp; Welcome to Nature Buddy</h1>
+      <div class="welcome-tagline">"Be Natural, Be Beautiful"</div>
+      <p class="welcome-sub">100% Chemical-Free Herbal Skincare • Men &amp; Women Night Care</p>
+      <button class="btn-primary" onclick="enterStore()">Enter Store →</button>
+      <div class="team-credit">Team Nature Buddy • Jiya • Jiger • Palak • Krishna</div>
+    </div>
+  </div>
+
+  <!-- Clean Top Header with Navigation Buttons -->
+  <header>
+    <div class="header-inner">
+      <div class="header-brand" onclick="goToStoreHome()">
+        <div class="header-icon">🌿</div>
+        <div>
+          <div class="header-title">Nature Buddy</div>
+          <div class="header-subtitle">Herbal Nourishment Store</div>
+        </div>
+      </div>
+      <nav class="nav-bar" aria-label="Store Navigation">
+        <button type="button" class="nav-btn" id="nav-search" onclick="navigateToStep(0)">🔍 Search</button>
+        <button type="button" class="nav-btn" id="nav-howto" onclick="navigateToStep(1)">📖 How to Use</button>
+        <button type="button" class="nav-btn cart-btn" id="nav-cart" onclick="navigateToStep(2)">
+          🛒 Cart <span class="cart-badge" id="cart-count">0</span>
+        </button>
+        <button type="button" class="nav-btn" id="nav-admin" onclick="openAdminModal()">🔒</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <section class="hero-banner">
+      <span class="hero-pill">✨ 100% Handmade Herbal Formula</span>
+      <h2>Pure Overnight Skin Repair &amp; Deep Hydration</h2>
+      <p>Enriched with Aloe Vera Gel, Pure Glycerine, Rose Water, Virgin Coconut Oil &amp; Vitamin E. Suitable for all skin types.</p>
+      <div class="hero-badges">
+        <span>🌱 Zero Parabens</span>
+        <span>💳 Instant UPI / QR Pay</span>
+        <span>🚚 Cash on Delivery</span>
+      </div>
+    </section>
+
+    <!-- Search & Filter -->
+    <div class="controls-row" id="search-controls-row">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search jar size (30ml, 100ml, 250ml)..."
+          oninput="handleSearchInput()"
+        />
+        <button type="button" class="search-clear-btn" id="search-clear-btn" onclick="clearSearch()">×</button>
+      </div>
+      <div class="filter-pills">
+        <button class="filter-pill active" onclick="setFilter('all', this)">All Packs</button>
+        <button class="filter-pill" onclick="setFilter('trial', this)">Trial Pack</button>
+        <button class="filter-pill" onclick="setFilter('bestseller', this)">Bestseller</button>
+        <button class="filter-pill" onclick="setFilter('family', this)">Family Pack</button>
+      </div>
+    </div>
+
+    <!-- Products -->
+    <div class="section-heading">
+      <span>Choose Your Jar Size</span>
+      <span style="font-size:12px; color:var(--success); font-weight:700;">Free Delivery Today</span>
+    </div>
+    <div class="products-grid" id="products-grid"></div>
+
+    <!-- Ingredients -->
+    <section class="ingredients-card">
+      <div class="section-heading" style="margin-bottom:4px;">
+        <span>5 Pure Natural Ingredients</span>
+      </div>
+      <p style="font-size:13px; color:var(--muted);">Crafted with balanced skin-nourishing actives for overnight glow and softness:</p>
+      <div class="ing-grid">
+        <div class="ing-item">
+          <strong>🌿 Aloe Vera Gel</strong>
+          <span>Soothes irritation &amp; hydrates skin barrier</span>
+        </div>
+        <div class="ing-item">
+          <strong>💧 Pure Glycerine</strong>
+          <span>Locks in moisture for soft, supple skin</span>
+        </div>
+        <div class="ing-item">
+          <strong>🌹 Rose Water</strong>
+          <span>Balances skin pH &amp; refreshes dullness</span>
+        </div>
+        <div class="ing-item">
+          <strong>🥥 Coconut Oil</strong>
+          <span>Deeply nourishes dry patches overnight</span>
+        </div>
+        <div class="ing-item">
+          <strong>✨ Vitamin E</strong>
+          <span>Antioxidant repair for natural glow</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Nature Buddy — "Be Natural, Be Beautiful"</strong><br />
+    Team Nature Buddy: Jiya, Jiger, Palak &amp; Krishna • Instant UPI &amp; WhatsApp Ordering
+  </footer>
+
+  <!-- How to Use Modal -->
+  <div class="modal-overlay" id="howto-modal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>📖 How to Use Nature Buddy Cream</h3>
+        <button class="close-btn" onclick="closeHowToUseModal()">×</button>
+      </div>
+      <div>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+          Follow these 4 simple steps every night for soft, hydrated, and naturally glowing skin:
+        </p>
+
+        <div class="htu-step">
+          <div class="htu-num">1</div>
+          <div>
+            <strong>Cleanse Your Face</strong>
+            <p>Wash your face and neck with clean water or a mild face wash, then gently pat dry with a soft towel.</p>
+          </div>
+        </div>
+
+        <div class="htu-step">
+          <div class="htu-num">2</div>
+          <div>
+            <strong>Take a Pea-Sized Amount</strong>
+            <p>Use clean fingertips to take a small pea-sized dot of Nature Buddy Natural Nourishment Cream.</p>
+          </div>
+        </div>
+
+        <div class="htu-step">
+          <div class="htu-num">3</div>
+          <div>
+            <strong>Gentle Upward Massage</strong>
+            <p>Dot across cheeks, forehead, chin, and neck. Massage gently in upward circular motions for 1–2 minutes until absorbed.</p>
+          </div>
+        </div>
+
+        <div class="htu-step">
+          <div class="htu-num">4</div>
+          <div>
+            <strong>Leave Overnight &amp; Rinse Morning</strong>
+            <p>Let Aloe Vera, Glycerine, Rose Water, Coconut Oil &amp; Vitamin E repair your skin overnight. Wash with normal water in the morning.</p>
+          </div>
+        </div>
+
+        <div class="htu-tip">
+          <strong>💡 Quick Care Tips:</strong><br />
+          • Do a quick patch test behind your ear before first use.<br />
+          • Store in a cool, dry place away from direct sunlight.<br />
+          • Suitable for both Men &amp; Women (all skin types).
+        </div>
+
+        <button class="btn-primary" onclick="navigateToStep(2)">
+          Order Your Jar Now →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart & Checkout Modal -->
+  <div class="modal-overlay" id="cart-modal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="cart-modal-title">Your Cart &amp; Checkout</h3>
+        <button class="close-btn" onclick="closeCartModal()">×</button>
+      </div>
+      <div id="cart-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="modal-overlay" id="admin-modal">
+    <div class="modal-sheet admin-sheet">
+      <div class="modal-header">
+        <h3>Team Admin Dashboard 🔒</h3>
+        <button class="close-btn" onclick="closeAdminModal()">×</button>
+      </div>
+      <div id="admin-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Store Configuration
+    const STORE_CONFIG = {
+      brandName: "Nature Buddy",
+      whatsappNumber: "917015703288",
+      upiOptions: {
+        ybl: { label: "PhonePe / UPI (@ybl)", id: "7015703288@ybl" },
+        fam: { label: "FamPay / UPI (@fam)", id: "7015703288@fam" }
+      },
+      adminPin: "2026"
+    };
+
+    const PRODUCTS = [
+      {
+        id: "nb-30",
+        size: "30 ml",
+        name: "Nature Buddy Travel & Trial Jar",
+        category: "trial",
+        badge: "Starter Pack",
+        desc: "Pocket-friendly 30 ml jar — ideal for first-time trial & travel night care.",
+        price: 79,
+        mrp: 99,
+        cost: 35
+      },
+      {
+        id: "nb-100",
+        size: "100 ml",
+        name: "Nature Buddy Daily Care Jar",
+        category: "bestseller",
+        badge: "★ Bestseller",
+        desc: "Most popular 100 ml pack for 30+ days of daily overnight nourishment.",
+        price: 199,
+        mrp: 249,
+        cost: 85
+      },
+      {
+        id: "nb-250",
+        size: "250 ml",
+        name: "Nature Buddy Family Value Jar",
+        category: "family",
+        badge: "Best Value",
+        desc: "Big 250 ml family pack with maximum savings for complete face & hand care.",
+        price: 399,
+        mrp: 499,
+        cost: 165
+      }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem("nb_cart") || "[]");
+    let orders = JSON.parse(localStorage.getItem("nb_orders") || "[]");
+    let activeFilter = "all";
+    let paymentMethod = "UPI";
+    let selectedUpiKey = "ybl";
+    let lastConfirmedOrder = null;
+
+    // Navigation Sequence:
+    // -1 = Store Home
+    //  0 = Search Bar
+    //  1 = How to Use
+    //  2 = Cart
+    let currentNavStep = -1;
+
+    function highlightNavButton(step) {
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active-nav"));
+      if (step === 0) document.getElementById("nav-search")?.classList.add("active-nav");
+      if (step === 1) document.getElementById("nav-howto")?.classList.add("active-nav");
+      if (step === 2) document.getElementById("nav-cart")?.classList.add("active-nav");
+    }
+
+    function goToStoreHome() {
+      closeHowToUseModal();
+      closeCartModal();
+      closeAdminModal();
+      currentNavStep = -1;
+      highlightNavButton(-1);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function navigateToStep(step, fromGesture = false) {
+      currentNavStep = step;
+      highlightNavButton(step);
+
+      if (step === 0) {
+        closeHowToUseModal();
+        closeCartModal();
+        closeAdminModal();
+
+        const row = document.getElementById("search-controls-row");
+        const input = document.getElementById("search-input");
+        if (row) {
+          row.scrollIntoView({ behavior: "smooth", block: "center" });
+          row.classList.add("search-spotlight");
+          setTimeout(() => row.classList.remove("search-spotlight"), 2000);
+        }
+        if (input) {
+          setTimeout(() => input.focus(), 250);
+        }
+        if (fromGesture) showToast("🔍 Search");
+      } else if (step === 1) {
+        closeCartModal();
+        closeAdminModal();
+        document.getElementById("howto-modal").classList.add("open");
+        if (fromGesture) showToast("📖 How to Use");
+      } else if (step === 2) {
+        closeHowToUseModal();
+        closeAdminModal();
+        document.getElementById("cart-modal").classList.add("open");
+        renderCartModal();
+        if (fromGesture) showToast("🛒 Cart");
+      }
+    }
+
+    function advanceNavigationCycle() {
+      const nextStep = (currentNavStep + 1) % 3;
+      navigateToStep(nextStep, true);
+    }
+
+    // Smooth Touch Slide / Swipe Gesture Support (without extra floating buttons)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartedInInput = false;
+
+    document.addEventListener(
+      "touchstart",
+      function (e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        const welcome = document.getElementById("welcome-screen");
+        if (welcome && !welcome.classList.contains("hidden")) return;
+
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchStartedInInput = Boolean(e.target.closest("input, textarea, select, table"));
+      },
+      { passive: true }
+    );
+
+    document.addEventListener(
+      "touchend",
+      function (e) {
+        if (touchStartedInInput) return;
+        const welcome = document.getElementById("welcome-screen");
+        if (welcome && !welcome.classList.contains("hidden")) return;
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+
+        // Do not interrupt Admin dashboard
+        if (document.getElementById("admin-modal").classList.contains("open")) return;
+
+        const touchEndX = e.changedTouches[0].clientX;
+        const touchEndY = e.changedTouches[0].clientY;
+        const deltaX = touchEndX - touchStartX;
+        const deltaY = touchEndY - touchStartY;
+
+        // Horizontal slide threshold: > 60px horizontally and clearly horizontal vs vertical scroll
+        if (Math.abs(deltaX) > 60 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+          if (deltaX > 0) {
+            // Slide right -> Move forward through Search -> How to Use -> Cart
+            advanceNavigationCycle();
+          } else {
+            // Slide left -> Move backward or close modal to store
+            if (currentNavStep === 2) {
+              navigateToStep(1, true);
+            } else if (currentNavStep === 1) {
+              navigateToStep(0, true);
+            } else if (currentNavStep === 0) {
+              goToStoreHome();
+            }
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    // Also allow clean silent left-edge tap (x <= 32px) with zero extra UI clutter
+    document.addEventListener("click", function (e) {
+      const welcome = document.getElementById("welcome-screen");
+      if (welcome && !welcome.classList.contains("hidden")) return;
+      if (document.getElementById("admin-modal").classList.contains("open")) return;
+      if (e.target.closest("button, input, textarea, a, select")) return;
+
+      if (e.clientX <= 32) {
+        advanceNavigationCycle();
+      }
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function enterStore() {
+      document.getElementById("welcome-screen").classList.add("hidden");
+    }
+
+    function setFilter(cat, btn) {
+      activeFilter = cat;
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function handleSearchInput() {
+      const val = document.getElementById("search-input").value;
+      const clearBtn = document.getElementById("search-clear-btn");
+      if (clearBtn) {
+        clearBtn.style.display = val.length > 0 ? "block" : "none";
+      }
+      renderProducts();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById("search-input");
+      input.value = "";
+      document.getElementById("search-clear-btn").style.display = "none";
+      renderProducts();
+      input.focus();
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const grid = document.getElementById("products-grid");
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeFilter === "all" || p.category === activeFilter;
+        const matchQuery =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.size.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--muted);">No matching jar found. Try searching 30ml, 100ml, or 250ml.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(p => {
+          const discount = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+          return `
+            <div class="product-card">
+              <span class="product-badge">${p.badge}</span>
+              <div>
+                <div class="jar-illustration">
+                  <div class="jar-cap"></div>
+                  <div class="jar-body">
+                    <strong>NATURE BUDDY</strong>
+                    <span>${p.size}</span>
+                  </div>
+                </div>
+                <div class="product-title">${p.name}</div>
+                <p class="product-desc">${p.desc}</p>
+              </div>
+              <div>
+                <div class="price-row">
+                  <span class="price-now">₹${p.price}</span>
+                  <span class="price-mrp">₹${p.mrp}</span>
+                  <span class="price-off">${discount}% OFF</span>
+                </div>
+                <div class="card-actions">
+                  <button class="btn-add" onclick="addToCart('${p.id}', false)">+ Add to Cart</button>
+                  <button class="btn-buy" onclick="addToCart('${p.id}', true)">Buy Now</button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function saveCart() {
+      localStorage.setItem("nb_cart", JSON.stringify(cart));
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cart-count").textContent = count;
+    }
+
+    function addToCart(productId, openCheckoutImmediately) {
+      lastConfirmedOrder = null;
+      const existing = cart.find(i => i.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: productId, qty: 1 });
+      }
+      saveCart();
+      if (openCheckoutImmediately) {
+        navigateToStep(2, false);
+      } else {
+        showToast("Added to cart ✓");
+      }
+    }
+
+    function changeQty(productId, delta) {
+      const idx = cart.findIndex(i => i.id === productId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart();
+      renderCartModal();
+    }
+
+    function getCartDetails() {
+      let total = 0;
+      let totalCost = 0;
+      const detailed = cart
+        .map(c => {
+          const p = PRODUCTS.find(prod => prod.id === c.id);
+          if (!p) return null;
+          const subtotal = p.price * c.qty;
+          const subCost = p.cost * c.qty;
+          total += subtotal;
+          totalCost += subCost;
+          return { ...p, qty: c.qty, subtotal, subCost };
+        })
+        .filter(Boolean);
+      return { detailed, total, totalCost, profit: total - totalCost };
+    }
+
+    function closeHowToUseModal() {
+      document.getElementById("howto-modal").classList.remove("open");
+      if (currentNavStep === 1) {
+        currentNavStep = -1;
+        highlightNavButton(-1);
+      }
+    }
+
+    function closeCartModal() {
+      document.getElementById("cart-modal").classList.remove("open");
+      if (currentNavStep === 2) {
+        currentNavStep = -1;
+        highlightNavButton(-1);
+      }
+    }
+
+    function selectPaymentMethod(method) {
+      const nameVal = document.getElementById("cust-name")?.value || "";
+      const phoneVal = document.getElementById("cust-phone")?.value || "";
+      const addrVal = document.getElementById("cust-address")?.value || "";
+      const utrVal = document.getElementById("cust-utr")?.value || "";
+
+      paymentMethod = method;
+      renderCartModal();
+
+      if (document.getElementById("cust-name")) document.getElementById("cust-name").value = nameVal;
+      if (document.getElementById("cust-phone")) document.getElementById("cust-phone").value = phoneVal;
+      if (document.getElementById("cust-address")) document.getElementById("cust-address").value = addrVal;
+      if (document.getElementById("cust-utr")) document.getElementById("cust-utr").value = utrVal;
+    }
+
+    function selectUpiProvider(key) {
+      const nameVal = document.getElementById("cust-name")?.value || "";
+      const phoneVal = document.getElementById("cust-phone")?.value || "";
+      const addrVal = document.getElementById("cust-address")?.value || "";
+      const utrVal = document.getElementById("cust-utr")?.value || "";
+
+      selectedUpiKey = key;
+      renderCartModal();
+
+      if (document.getElementById("cust-name")) document.getElementById("cust-name").value = nameVal;
+      if (document.getElementById("cust-phone")) document.getElementById("cust-phone").value = phoneVal;
+      if (document.getElementById("cust-address")) document.getElementById("cust-address").value = addrVal;
+      if (document.getElementById("cust-utr")) document.getElementById("cust-utr").value = utrVal;
+    }
+
+    function copyUpiId(upiId) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(upiId).then(() => showToast("UPI ID Copied: " + upiId));
+      } else {
+        const temp = document.createElement("input");
+        temp.value = upiId;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast("UPI ID Copied: " + upiId);
+      }
+    }
+
+    function buildWhatsAppUrl(order) {
+      const itemLines = order.items
+        .map(i => `• ${i.size} Jar x ${i.qty} = ₹${i.subtotal}`)
+        .join("\n");
+      const payInfo =
+        order.paymentMethod === "UPI"
+          ? `Online UPI (${order.upiId})\n*UTR / Ref No:* ${order.utr}`
+          : `Cash on Delivery (COD)`;
+
+      const message =
+        `🌿 *NEW ORDER — NATURE BUDDY* 🌿\n` +
+        `--------------------------------\n` +
+        `*Order ID:* ${order.orderId}\n` +
+        `*Customer:* ${order.customerName}\n` +
+        `*Phone:* ${order.customerPhone}\n` +
+        `*Address:* ${order.address}\n` +
+        `--------------------------------\n` +
+        `*Items Ordered:*\n${itemLines}\n` +
+        `--------------------------------\n` +
+        `*Total Amount:* ₹${order.total}\n` +
+        `*Payment:* ${payInfo}\n` +
+        `--------------------------------\n` +
+        `Please confirm my order!`;
+
+      return `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    function renderCartModal() {
+      const body = document.getElementById("cart-modal-body");
+      const title = document.getElementById("cart-modal-title");
+
+      if (lastConfirmedOrder) {
+        title.textContent = "Order Confirmed! 🎉";
+        const waUrl = buildWhatsAppUrl(lastConfirmedOrder);
+        body.innerHTML = `
+          <div class="success-box">
+            <div class="success-icon">✓</div>
+            <h3 style="color:var(--primary); font-size:20px; margin-bottom:4px;">Thank You, ${lastConfirmedOrder.customerName}!</h3>
+            <p style="font-size:13px; color:var(--muted);">Order ID: <strong>${lastConfirmedOrder.orderId}</strong></p>
+
+            <div class="receipt-card">
+              <div style="margin-bottom:6px;"><strong>Items:</strong> ${lastConfirmedOrder.items.map(i => `${i.size} (x${i.qty})`).join(", ")}</div>
+              <div style="margin-bottom:6px;"><strong>Total Payable:</strong> ₹${lastConfirmedOrder.total}</div>
+              <div style="margin-bottom:6px;"><strong>Payment Mode:</strong> ${
+                lastConfirmedOrder.paymentMethod === "UPI"
+                  ? `Online UPI (${lastConfirmedOrder.upiId})`
+                  : "Cash on Delivery (COD)"
+              }</div>
+              ${
+                lastConfirmedOrder.paymentMethod === "UPI"
+                  ? `<div style="margin-bottom:6px; color:var(--success);"><strong>UTR / Transaction ID:</strong> ${lastConfirmedOrder.utr}</div>`
+                  : ""
+              }
+              <div><strong>Delivery Address:</strong> ${lastConfirmedOrder.address}</div>
+            </div>
+
+            <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
+              Tap below to send your order receipt on WhatsApp for instant dispatch:
+            </p>
+            <a class="btn-whatsapp" href="${waUrl}" target="_blank" rel="noopener">
+              📲 Send Order Bill on WhatsApp
+            </a>
+            <button class="nav-btn" style="width:100%; justify-content:center; margin-top:10px;" onclick="closeCartModal()">
+              Continue Shopping
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      title.textContent = "Your Cart & Checkout";
+      const { detailed, total } = getCartDetails();
+
+      if (detailed.length === 0) {
+        body.innerHTML = `
+          <div style="text-align:center; padding:32px 12px;">
+            <div style="font-size:42px; margin-bottom:8px;">🛒</div>
+            <p style="font-weight:700; margin-bottom:6px;">Your cart is empty</p>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">Add a Nature Buddy Herbal Cream jar to place your order.</p>
+            <button class="btn-primary" onclick="closeCartModal()">Browse Jars</button>
+          </div>
+        `;
+        return;
+      }
+
+      const activeUpi = STORE_CONFIG.upiOptions[selectedUpiKey];
+      const upiDeepLink = `upi://pay?pa=${encodeURIComponent(activeUpi.id)}&pn=${encodeURIComponent(
+        STORE_CONFIG.brandName
+      )}&am=${total}&cu=INR&tn=${encodeURIComponent("NatureBuddyOrder")}`;
+      const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(
+        upiDeepLink
+      )}`;
+
+      const upiSectionHtml =
+        paymentMethod === "UPI"
+          ? `
+            <div class="upi-box">
+              <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:8px;">
+                Step 1: Pay ₹${total} via UPI / QR Code
+              </div>
+              <div class="upi-tabs">
+                <button type="button" class="upi-tab ${selectedUpiKey === "ybl" ? "active" : ""}" onclick="selectUpiProvider('ybl')">
+                  PhonePe (@ybl)
+                </button>
+                <button type="button" class="upi-tab ${selectedUpiKey === "fam" ? "active" : ""}" onclick="selectUpiProvider('fam')">
+                  FamPay (@fam)
+                </button>
+              </div>
+
+              <div class="qr-wrapper">
+                <img src="${qrImageUrl}" alt="Scan UPI QR to Pay ₹${total}" />
+                <div style="font-size:12px; color:var(--muted); font-weight:600;">
+                  Scan with PhonePe, GPay, Paytm or FamPay
+                </div>
+                <div class="upi-id-pill">
+                  <span>${activeUpi.id}</span>
+                  <button type="button" class="copy-mini-btn" onclick="copyUpiId('${activeUpi.id}')">Copy</button>
+                </div>
+              </div>
+
+              <a class="btn-upi-app" href="${upiDeepLink}">
+                ⚡ Pay ₹${total} Directly via UPI App
+              </a>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="cust-utr">Step 2: Enter 12-Digit UPI UTR / Transaction ID *</label>
+                <input type="text" id="cust-utr" placeholder="e.g. 43451289XXXX (from payment receipt)" maxlength="24" />
+              </div>
+            </div>
+          `
+          : `
+            <div class="bill-summary" style="border:1px solid #fde68a; background:#fffbeb;">
+              <strong style="color:#92400e; font-size:13px;">💵 Cash on Delivery Selected</strong>
+              <p style="font-size:12px; color:#78350f; margin-top:2px;">
+                Pay <strong>₹${total}</strong> in cash or UPI when your Nature Buddy jar arrives.
+              </p>
+            </div>
+          `;
+
+      body.innerHTML = `
+        <div>
+          ${detailed
+            .map(
+              item => `
+              <div class="cart-item">
+                <div class="cart-item-info">
+                  <strong>${item.name} (${item.size})</strong>
+                  <span>₹${item.price} × ${item.qty} = ₹${item.subtotal}</span>
+                </div>
+                <div class="qty-controls">
+                  <button class="qty-btn" onclick="changeQty('${item.id}', -1)">−</button>
+                  <span style="font-weight:800; min-width:18px; text-align:center;">${item.qty}</span>
+                  <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+                </div>
+              </div>
+            `
+            )
+            .join("")}
+
+          <div class="bill-summary" style="margin-top:12px;">
+            <div class="bill-row"><span>Items Subtotal</span><span>₹${total}</span></div>
+            <div class="bill-row"><span>Delivery Charges</span><span style="color:var(--success); font-weight:700;">FREE</span></div>
+            <div class="bill-row total"><span>Total Payable</span><span>₹${total}</span></div>
+          </div>
+
+          <div class="form-group">
+            <label for="cust-name">Full Name *</label>
+            <input type="text" id="cust-name" placeholder="Enter your full name" />
+          </div>
+          <div class="form-group">
+            <label for="cust-phone">Mobile / WhatsApp Number *</label>
+            <input type="tel" id="cust-phone" placeholder="10-digit mobile number" maxlength="10" />
+          </div>
+          <div class="form-group">
+            <label for="cust-address">Full Delivery Address *</label>
+            <textarea id="cust-address" rows="2" placeholder="House/Street, Area, City, Pincode"></textarea>
+          </div>
+
+          <label style="display:block; font-size:12.5px; font-weight:700; margin-bottom:6px;">Select Payment Method *</label>
+          <div class="pay-methods">
+            <div class="pay-option ${paymentMethod === "UPI" ? "selected" : ""}" onclick="selectPaymentMethod('UPI')">
+              <strong>💳 Pay Online (UPI)</strong>
+              <span>QR / PhonePe / FamPay</span>
+            </div>
+            <div class="pay-option ${paymentMethod === "COD" ? "selected" : ""}" onclick="selectPaymentMethod('COD')">
+              <strong>💵 Cash on Delivery</strong>
+              <span>Pay on Delivery</span>
+            </div>
+          </div>
+
+          ${upiSectionHtml}
+
+          <button class="btn-whatsapp" onclick="placeOrder()">
+            ${
+              paymentMethod === "UPI"
+                ? "✅ Confirm Paid Order & Send on WhatsApp"
+                : "✅ Place COD Order & Send on WhatsApp"
+            }
+          </button>
+        </div>
+      `;
+    }
+
+    function placeOrder() {
+      const customerName = document.getElementById("cust-name").value.trim();
+      const customerPhone = document.getElementById("cust-phone").value.trim();
+      const address = document.getElementById("cust-address").value.trim();
+      const utr = paymentMethod === "UPI" ? document.getElementById("cust-utr").value.trim() : "COD";
+
+      if (!customerName) {
+        showToast("Please enter your full name");
+        return;
+      }
+      if (!/^[6-9]\d{9}$/.test(customerPhone)) {
+        showToast("Enter valid 10-digit mobile number");
+        return;
+      }
+      if (address.length < 6) {
+        showToast("Please enter complete delivery address");
+        return;
+      }
+      if (paymentMethod === "UPI" && utr.length < 8) {
+        showToast("Please enter valid UPI UTR / Transaction ID");
+        return;
+      }
+
+      const { detailed, total, totalCost, profit } = getCartDetails();
+      const orderId = "NB-" + Math.floor(1000 + Math.random() * 9000);
+      const activeUpi = STORE_CONFIG.upiOptions[selectedUpiKey];
+
+      const newOrder = {
+        orderId,
+        date: new Date().toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" }),
+        customerName,
+        customerPhone,
+        address,
+        items: detailed.map(d => ({ id: d.id, size: d.size, qty: d.qty, subtotal: d.subtotal })),
+        total,
+        cost: totalCost,
+        profit,
+        paymentMethod,
+        upiId: paymentMethod === "UPI" ? activeUpi.id : "-",
+        utr
+      };
+
+      orders.unshift(newOrder);
+      localStorage.setItem("nb_orders", JSON.stringify(orders));
+
+      cart = [];
+      saveCart();
+      lastConfirmedOrder = newOrder;
+      renderCartModal();
+
+      const waUrl = buildWhatsAppUrl(newOrder);
+      window.open(waUrl, "_blank");
+    }
+
+    // Admin Dashboard
+    let isAdminUnlocked = false;
+
+    function openAdminModal() {
+      closeHowToUseModal();
+      closeCartModal();
+      document.getElementById("admin-modal").classList.add("open");
+      renderAdminModal();
+    }
+
+    function closeAdminModal() {
+      document.getElementById("admin-modal").classList.remove("open");
+    }
+
+    function verifyAdminPin() {
+      const pin = document.getElementById("admin-pin-input").value.trim();
+      if (pin === STORE_CONFIG.adminPin) {
+        isAdminUnlocked = true;
+        renderAdminModal();
+      } else {
+        showToast("Incorrect PIN! Try again.");
+      }
+    }
+
+    function resetAllSalesData() {
+      if (!confirm("Reset all demo orders and sales charts to 0?")) return;
+      orders = [];
+      localStorage.setItem("nb_orders", JSON.stringify(orders));
+      showToast("All sales data reset to 0");
+      renderAdminModal();
+    }
+
+    function renderAdminModal() {
+      const body = document.getElementById("admin-modal-body");
+
+      if (!isAdminUnlocked) {
+        body.innerHTML = `
+          <div style="text-align:center; padding:20px 10px;">
+            <div style="font-size:38px; margin-bottom:8px;">🔐</div>
+            <h4 style="color:var(--primary); margin-bottom:6px;">Team Nature Buddy Access</h4>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Enter 4-digit Admin PIN to view sales, UPI transactions &amp; profit analytics.</p>
+            <div class="form-group" style="max-width:220px; margin:0 auto 12px;">
+              <input type="password" id="admin-pin-input" placeholder="Enter PIN" maxlength="6" style="text-align:center; font-size:18px; letter-spacing:4px;" />
+            </div>
+            <button class="btn-primary" style="max-width:220px;" onclick="verifyAdminPin()">Unlock Dashboard</button>
+          </div>
+        `;
+        return;
+      }
+
+      const totalOrders = orders.length;
+      const totalRevenue = orders.reduce((s, o) => s + o.total, 0);
+      const totalCost = orders.reduce((s, o) => s + o.cost, 0);
+      const netProfit = orders.reduce((s, o) => s + o.profit, 0);
+
+      const sizeCounts = { "30 ml": 0, "100 ml": 0, "250 ml": 0 };
+      orders.forEach(o => {
+        o.items.forEach(it => {
+          if (sizeCounts[it.size] !== undefined) sizeCounts[it.size] += it.qty;
+        });
+      });
+      const maxUnits = Math.max(1, ...Object.values(sizeCounts));
+
+      body.innerHTML = `
+        <div>
+          <div class="kpi-grid">
+            <div class="kpi-card"><span>Total Orders</span><strong>${totalOrders}</strong></div>
+            <div class="kpi-card"><span>Total Revenue</span><strong>₹${totalRevenue}</strong></div>
+            <div class="kpi-card"><span>Making Cost</span><strong>₹${totalCost}</strong></div>
+            <div class="kpi-card"><span>Net Profit</span><strong style="color:var(--success);">₹${netProfit}</strong></div>
+          </div>
+
+          <div class="chart-box">
+            <div style="font-weight:800; font-size:14px; color:var(--primary); margin-bottom:10px;">
+              📊 Units Sold by Jar Size
+            </div>
+            ${Object.entries(sizeCounts)
+              .map(([size, count]) => {
+                const pct = Math.round((count / maxUnits) * 100);
+                return `
+                  <div class="bar-row">
+                    <div class="bar-label"><span>${size} Jar</span><span>${count} units</span></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+
+          <div style="font-weight:800; font-size:14px; color:var(--primary); margin-bottom:8px;">
+            🧾 Live Orders &amp; UPI Verification Log
+          </div>
+          <div class="orders-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Amount</th>
+                  <th>Payment / UTR</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${
+                  orders.length === 0
+                    ? `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:16px;">No orders yet. Place a test order to see live analytics!</td></tr>`
+                    : orders
+                        .map(
+                          o => `
+                          <tr>
+                            <td><strong>${o.orderId}</strong><br/><span style="color:var(--muted); font-size:11px;">${o.date}</span></td>
+                            <td><strong>${o.customerName}</strong><br/><span style="color:var(--muted); font-size:11px;">${o.customerPhone}</span></td>
+                            <td>${o.items.map(i => `${i.size}×${i.qty}`).join(", ")}</td>
+                            <td><strong>₹${o.total}</strong></td>
+                            <td>
+                              ${
+                                o.paymentMethod === "UPI"
+                                  ? `<span class="badge-upi">UPI</span><br/><span style="font-size:11px; font-weight:700;">UTR: ${o.utr}</span>`
+                                  : `<span class="badge-cod">COD</span>`
+                              }
+                            </td>
+                          </tr>
+                        `
+                        )
+                        .join("")
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <span style="font-size:12px; color:var(--muted);">UPI: 7015703288@ybl / @fam • WA: 7015703288</span>
+            <button class="btn-danger" onclick="resetAllSalesData()">🗑️ Reset All Sales Data</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Initialize
+    renderProducts();
+    updateCartBadge();
+  </script>
+</body>
+</html>
